@@ -1,0 +1,439 @@
+/* ==========================================================================
+   Netflix Clone - Title Detail Modal
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 200;
+  display: flex;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 30px 16px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+}
+
+.modal-backdrop.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  background-color: var(--netflix-dark);
+  border-radius: 8px;
+  box-shadow: var(--shadow-modal);
+  overflow: hidden;
+  transform: scale(0.92) translateY(20px);
+  transition: transform var(--transition-normal);
+  margin: auto;
+  color: #fff;
+}
+
+.modal-backdrop.active .modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* Modal Close Button */
+.modal-close-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(20, 20, 20, 0.75);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.modal-close-btn:hover {
+  background-color: #fff;
+  color: #000;
+  transform: scale(1.08);
+}
+
+/* Modal Header & Media */
+.modal-header-media {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.modal-header-media img,
+.modal-header-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-header-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.2) 0%, transparent 40%, var(--netflix-dark) 100%);
+  pointer-events: none;
+}
+
+/* Modal Floating Header Actions */
+.modal-header-overlay {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.modal-title-area {
+  max-width: 60%;
+}
+
+.modal-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.9);
+}
+
+.modal-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-sound-toggle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background-color: rgba(20, 20, 20, 0.6);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.modal-sound-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: #fff;
+}
+
+/* Modal Body Content */
+.modal-body {
+  padding: 10px 40px 40px 40px;
+}
+
+.modal-grid-two-col {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 36px;
+  margin-bottom: 40px;
+}
+
+/* Left Column: Metadata & Synopsis */
+.modal-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.modal-synopsis {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #e5e5e5;
+}
+
+/* Right Column: Cast & Genres */
+.modal-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-size: 0.86rem;
+}
+
+.modal-detail-line {
+  line-height: 1.5;
+  color: var(--netflix-light-gray);
+}
+
+.modal-detail-line span.label {
+  color: var(--netflix-dark-gray);
+}
+
+.modal-detail-line a {
+  color: #fff;
+  cursor: pointer;
+}
+
+.modal-detail-line a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Episodes Section (For TV Shows)
+   ========================================================================== */
+.modal-episodes-section {
+  margin-top: 30px;
+  border-top: 1px solid var(--netflix-border);
+  padding-top: 24px;
+}
+
+.episodes-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.episodes-header-row h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.season-select {
+  background-color: #242424;
+  color: #fff;
+  border: 1px solid var(--netflix-border);
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+.episode-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.episode-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.episode-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--netflix-border);
+}
+
+.episode-num {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--netflix-dark-gray);
+  min-width: 24px;
+  text-align: center;
+}
+
+.episode-thumb-wrap {
+  position: relative;
+  width: 130px;
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.episode-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.episode-play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 1px solid #fff;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all var(--transition-fast);
+}
+
+.episode-item:hover .episode-play-icon {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.episode-info {
+  flex: 1;
+}
+
+.episode-info-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.episode-info-top h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.episode-duration {
+  font-size: 0.85rem;
+  color: var(--netflix-gray);
+}
+
+.episode-desc {
+  font-size: 0.82rem;
+  color: var(--netflix-gray);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   More Like This (Recommendations)
+   ========================================================================== */
+.modal-recommendations-section {
+  margin-top: 36px;
+  border-top: 1px solid var(--netflix-border);
+  padding-top: 24px;
+}
+
+.modal-recommendations-section h3 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.recom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.recom-card {
+  background-color: #242424;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+  cursor: pointer;
+}
+
+.recom-card:hover {
+  background-color: #2e2e2e;
+  transform: translateY(-4px);
+}
+
+.recom-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.recom-thumb-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.recom-duration-tag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(0, 0, 0, 0.7);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.recom-body {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.recom-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recom-desc {
+  font-size: 0.78rem;
+  color: var(--netflix-light-gray);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Modal Responsive */
+@media (max-width: 768px) {
+  .modal-header-media {
+    height: 300px;
+  }
+  .modal-grid-two-col {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .modal-header-overlay {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+  }
+  .modal-body {
+    padding: 10px 20px 30px;
+  }
+  .recom-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

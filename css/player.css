@@ -1,0 +1,381 @@
+/* ==========================================================================
+   Netflix Clone - Fullscreen Video Player
+   ========================================================================== */
+
+.netflix-player-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-normal), visibility var(--transition-normal);
+  user-select: none;
+}
+
+.netflix-player-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.netflix-player-overlay.idle-hidden {
+  cursor: none;
+}
+
+.player-video-element {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+}
+
+/* ==========================================================================
+   Player HUD Controls
+   ========================================================================== */
+.player-hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 36px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 0%, transparent 20%, transparent 80%, rgba(0, 0, 0, 0.85) 100%);
+  opacity: 1;
+  transition: opacity 0.3s ease;
+}
+
+.netflix-player-overlay.idle-hidden .player-hud {
+  opacity: 0;
+}
+
+.player-hud * {
+  pointer-events: auto;
+}
+
+/* Top Bar */
+.player-top-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.player-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.4);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.player-back-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateX(-4px);
+}
+
+.player-title-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.player-main-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.player-sub-title {
+  font-size: 0.85rem;
+  color: var(--netflix-gray);
+}
+
+/* Center Play/Pause Ripple */
+.player-center-action {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.player-center-action.animate {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.center-action-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.65);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2rem;
+}
+
+/* ==========================================================================
+   Bottom Controls Bar
+   ========================================================================== */
+.player-bottom-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Progress Scrubber */
+.timeline-container {
+  position: relative;
+  width: 100%;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.timeline-track {
+  width: 100%;
+  height: 4px;
+  background-color: rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  position: relative;
+  transition: height var(--transition-fast);
+}
+
+.timeline-container:hover .timeline-track {
+  height: 8px;
+}
+
+.timeline-progress {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  background-color: var(--netflix-red);
+  border-radius: 2px;
+}
+
+.timeline-thumb {
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--netflix-red);
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  transition: transform var(--transition-fast);
+}
+
+.timeline-container:hover .timeline-thumb {
+  transform: translateY(-50%) scale(1);
+}
+
+/* Tooltip Hover Timestamp */
+.timeline-tooltip {
+  position: absolute;
+  bottom: 24px;
+  background-color: rgba(20, 20, 20, 0.9);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity var(--transition-fast);
+}
+
+.timeline-container:hover .timeline-tooltip {
+  opacity: 1;
+}
+
+/* Controls Toolbar */
+.player-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.controls-group-left,
+.controls-group-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.player-btn {
+  color: #fff;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  transition: transform var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.player-btn:hover {
+  transform: scale(1.15);
+  color: var(--netflix-red);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Volume Slider */
+.volume-control-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.volume-slider-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  outline: none;
+  opacity: 0;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.volume-control-wrapper:hover .volume-slider-range {
+  width: 75px;
+  opacity: 1;
+}
+
+.volume-slider-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* Time Display */
+.time-display {
+  font-size: 0.85rem;
+  color: var(--netflix-light-gray);
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+/* Speed & Audio/Subtitle Dropdown Menu */
+.player-dropdown-wrap {
+  position: relative;
+}
+
+.speed-select-btn,
+.player-hud-btn {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.speed-select-btn:hover,
+.player-hud-btn:hover {
+  border-color: #fff;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.player-popover-menu {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 0;
+  background-color: rgba(20, 20, 20, 0.96);
+  border: 1px solid var(--netflix-border);
+  border-radius: 6px;
+  padding: 10px 0;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.player-popover-menu.open {
+  display: flex;
+}
+
+.popover-header {
+  padding: 4px 14px 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--netflix-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.popover-option {
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  color: var(--netflix-light-gray);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.popover-option:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.popover-option.active {
+  font-weight: 700;
+  color: var(--netflix-red);
+}
+
+/* Responsive Player */
+@media (max-width: 768px) {
+  .player-hud {
+    padding: 16px;
+  }
+  .player-main-title {
+    font-size: 0.95rem;
+  }
+  .player-sub-title {
+    font-size: 0.75rem;
+  }
+  .controls-group-left,
+  .controls-group-right {
+    gap: 10px;
+  }
+  .time-display {
+    display: none;
+  }
+}

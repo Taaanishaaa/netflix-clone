@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netflix - Watch TV Shows Online, Watch Movies Online</title>
+  <meta name="description" content="Watch Netflix movies & TV shows online or stream right to your smart TV, game console, PC, Mac, mobile, tablet and more.">
+  <meta name="theme-color" content="#141414">
+  
+  <!-- Google Fonts: Inter & Bebas Neue -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/modal.css">
+  <link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Sticky Netflix Navigation Bar
+       ========================================================================== -->
+  <header class="netflix-navbar" id="netflixNavbar">
+    <div class="nav-left">
+      <!-- Netflix Wordmark Logo -->
+      <a href="#" class="brand-logo" id="brandLogoHome" title="Netflix Home">
+        <span class="netflix-logo-wordmark">NETFLIX</span>
+      </a>
+
+      <!-- Main Navigation Menu -->
+      <nav>
+        <ul class="nav-links">
+          <li class="nav-item active" data-tab="home">Home</li>
+          <li class="nav-item" data-tab="tv">TV Shows</li>
+          <li class="nav-item" data-tab="movies">Movies</li>
+          <li class="nav-item" data-tab="popular">New & Popular</li>
+          <li class="nav-item" data-tab="mylist">My List</li>
+          <li class="nav-item" data-tab="languages">Browse by Languages</li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="nav-right">
+      <!-- Search Widget -->
+      <div class="search-wrapper" id="searchWrapper">
+        <button class="search-btn" id="searchToggleBtn" title="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+        </button>
+        <div class="search-input-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#a3a3a3">
+            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Titles, people, genres" autocomplete="off">
+          <span class="search-clear-btn" id="searchClearBtn">✕</span>
+        </div>
+      </div>
+
+      <!-- Kids Mode Shortcut -->
+      <span class="kids-nav-link" id="kidsNavLink">Kids</span>
+
+      <!-- Notification Bell -->
+      <div class="notification-wrapper">
+        <button class="icon-btn" id="notifTrigger" title="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+          </svg>
+          <span class="badge-count">3</span>
+        </button>
+        <div class="dropdown-menu" id="notifMenuDropdown">
+          <div class="notif-header">Recent Notifications</div>
+          <ul class="notif-list">
+            <li class="notif-item" data-id="stranger-things">
+              <img class="notif-thumb" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=200&q=80" alt="Stranger Things">
+              <div class="notif-content">
+                <h5>Stranger Things</h5>
+                <p>New Season 5 Announcement!</p>
+                <div class="notif-time">2 hours ago</div>
+              </div>
+            </li>
+            <li class="notif-item" data-id="arcane">
+              <img class="notif-thumb" src="https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=200&q=80" alt="Arcane">
+              <div class="notif-content">
+                <h5>Arcane: Season 2</h5>
+                <p>Now Streaming globally in 4K HDR</p>
+                <div class="notif-time">Yesterday</div>
+              </div>
+            </li>
+            <li class="notif-item" data-id="cyberpunk-edge">
+              <img class="notif-thumb" src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=200&q=80" alt="Cyberpunk">
+              <div class="notif-content">
+                <h5>Cyberpunk: Edgerunners</h5>
+                <p>99% Match for your profile</p>
+                <div class="notif-time">3 days ago</div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- User Profile Menu -->
+      <div class="profile-wrapper">
+        <div class="profile-trigger" id="profileTrigger">
+          <img class="profile-avatar" id="navProfileAvatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Profile">
+          <span class="profile-caret">▼</span>
+        </div>
+        <div class="dropdown-menu profile-menu-dropdown" id="profileMenuDropdown">
+          <div class="profile-item active-profile" data-profile="user">
+            <img class="profile-item-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=100&q=80" alt="Alex">
+            <span>Alex (Primary)</span>
+          </div>
+          <div class="profile-item" data-profile="kids">
+            <img class="profile-item-avatar" src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?auto=format&fit=crop&w=100&q=80" alt="Kids">
+            <span>Kids</span>
+          </div>
+          <div class="profile-item" data-profile="cinephile">
+            <img class="profile-item-avatar" src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=100&q=80" alt="Cinephile">
+            <span>Movie Buff</span>
+          </div>
+          <div class="profile-divider"></div>
+          <div class="profile-item" style="font-size: 0.8rem; color: #a3a3a3;">
+            <span>Manage Profiles</span>
+          </div>
+          <div class="profile-item" style="font-size: 0.8rem; color: #a3a3a3;">
+            <span>Account & Settings</span>
+          </div>
+          <div class="profile-item" style="font-size: 0.8rem; color: #a3a3a3;">
+            <span>Sign out of Netflix</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Hero Billboard (Featured Blockbuster)
+       ========================================================================== -->
+  <section class="billboard-container" id="heroBillboard">
+    <div class="billboard-media" id="billboardMedia">
+      <!-- Dynamic Background Image or Video Preview -->
+    </div>
+    <div class="billboard-vignette"></div>
+
+    <div class="billboard-content">
+      <div class="billboard-badge-group">
+        <div class="n-series-badge">
+          <span class="red-n">N</span> SERIES
+        </div>
+        <div class="top-10-badge">
+          <span>#1 IN TV SHOWS TODAY</span>
+        </div>
+      </div>
+
+      <h1 class="billboard-title" id="heroTitle">STRANGER THINGS</h1>
+      <p class="billboard-tagline" id="heroTagline">Every ending has a beginning.</p>
+      <p class="billboard-description" id="heroDesc">
+        When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl with telekinetic powers.
+      </p>
+
+      <div class="billboard-actions">
+        <button class="btn btn-play" id="heroPlayBtn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play</span>
+        </button>
+        <button class="btn btn-more-info" id="heroMoreInfoBtn">
+          <svg viewBox="0 0 24 24"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>
+          <span>More Info</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Billboard Meta Right (Mute Button + Age Rating) -->
+    <div class="billboard-meta-right">
+      <button class="billboard-sound-btn" id="heroSoundBtn" title="Toggle audio">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+        </svg>
+      </button>
+      <div class="age-badge" id="heroAgeBadge">16+</div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Main Content Container
+       ========================================================================== -->
+  <main class="main-content" id="mainBrowseContent">
+    <div id="rowsContainer">
+      <!-- Dynamic category rows injected via js/app.js -->
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       Category Tab / My List View Container
+       ========================================================================== -->
+  <section class="view-category-section" id="categoryViewSection" style="display: none;">
+    <!-- Injected via js/app.js -->
+  </section>
+
+  <!-- ==========================================================================
+       Search Results Section
+       ========================================================================== -->
+  <section class="search-results-section" id="searchResultsSection" style="display: none;">
+    <!-- Injected dynamically when user searches -->
+  </section>
+
+  <!-- ==========================================================================
+       Title Details Modal
+       ========================================================================== -->
+  <div class="modal-backdrop" id="titleModalBackdrop">
+    <div class="modal-dialog">
+      <!-- Close Button -->
+      <button class="modal-close-btn" id="modalCloseBtn" title="Close">✕</button>
+
+      <!-- Header Trailer Video / Backdrop Artwork -->
+      <div class="modal-header-media" id="modalHeaderMedia">
+        <!-- Injected via js/modal.js -->
+      </div>
+
+      <!-- Floating Header Overlay -->
+      <div class="modal-header-overlay">
+        <div class="modal-title-area">
+          <h2 class="modal-title" id="modalTitle">Stranger Things</h2>
+          <div class="modal-action-bar">
+            <button class="btn btn-play" id="modalPlayBtn">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              <span>Play</span>
+            </button>
+            <button class="round-icon-btn" id="modalMyListBtn" title="Add to My List">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+              </svg>
+            </button>
+            <button class="round-icon-btn" id="modalLikeBtn" title="I like this">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <button class="modal-sound-toggle" id="modalSoundToggle" title="Mute/Unmute">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body">
+        <div class="modal-grid-two-col">
+          <!-- Left Column -->
+          <div class="modal-left-col">
+            <div class="modal-meta-row">
+              <span class="match-score" id="modalMatchScore">98% Match</span>
+              <span id="modalReleaseYear">2024</span>
+              <span class="card-age-tag" id="modalAgeBadge">16+</span>
+              <span id="modalDuration">4 Seasons</span>
+              <span class="quality-badge">Ultra HD 4K</span>
+              <span class="quality-badge">Spatial Audio</span>
+            </div>
+            <p class="modal-synopsis" id="modalSynopsis">
+              When a young boy vanishes, a small town uncovers a mystery involving secret experiments...
+            </p>
+          </div>
+
+          <!-- Right Column -->
+          <div class="modal-right-col">
+            <div class="modal-detail-line">
+              <span class="label">Cast: </span>
+              <span id="modalCastLine">Millie Bobby Brown, Finn Wolfhard, Winona Ryder</span>
+            </div>
+            <div class="modal-detail-line">
+              <span class="label">Genres: </span>
+              <span id="modalGenresLine">Sci-Fi TV, Horror, 80s Nostalgia</span>
+            </div>
+            <div class="modal-detail-line">
+              <span class="label">Creator: </span>
+              <span id="modalCreatorLine">The Duffer Brothers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Episodes Section (Series only) -->
+        <div class="modal-episodes-section" id="modalEpisodesSection">
+          <div class="episodes-header-row">
+            <h3>Episodes</h3>
+            <select class="season-select" id="seasonSelect">
+              <option value="1">Season 1</option>
+              <option value="2">Season 2</option>
+            </select>
+          </div>
+          <div class="episode-list" id="modalEpisodesList">
+            <!-- Injected via js/modal.js -->
+          </div>
+        </div>
+
+        <!-- More Like This Recommendations -->
+        <div class="modal-recommendations-section" id="modalRecomSection">
+          <h3>More Like This</h3>
+          <div class="recom-grid" id="modalRecomGrid">
+            <!-- Injected via js/modal.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Fullscreen Custom Video Player
+       ========================================================================== -->
+  <div class="netflix-player-overlay" id="videoPlayerOverlay">
+    <video class="player-video-element" id="playerVideo" playsinline></video>
+
+    <!-- Center Ripple Animation -->
+    <div class="player-center-action" id="playerCenterAction"></div>
+
+    <!-- Player Heads-Up Display (HUD) -->
+    <div class="player-hud">
+      <!-- Top Bar -->
+      <div class="player-top-bar">
+        <button class="player-back-btn" id="playerBackBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+          </svg>
+          <span>Back</span>
+        </button>
+        <div class="player-title-info">
+          <span class="player-main-title" id="playerMainTitle">Stranger Things</span>
+          <span class="player-sub-title" id="playerSubTitle">S1:E1 Chapter One</span>
+        </div>
+      </div>
+
+      <!-- Bottom Controls Bar -->
+      <div class="player-bottom-bar">
+        <!-- Progress Scrubber -->
+        <div class="timeline-container" id="timelineContainer">
+          <div class="timeline-track" id="timelineTrack">
+            <div class="timeline-progress" id="timelineProgress">
+              <div class="timeline-thumb"></div>
+            </div>
+          </div>
+          <div class="timeline-tooltip" id="timelineTooltip">00:00</div>
+        </div>
+
+        <!-- Controls Toolbar -->
+        <div class="player-controls-row">
+          <!-- Left Controls -->
+          <div class="controls-group-left">
+            <button class="player-btn" id="playerPlayBtn" title="Play/Pause (Space)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button class="player-btn" id="playerSkipBackBtn" title="Rewind 10 seconds (Left Arrow)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z"/>
+              </svg>
+            </button>
+            <button class="player-btn" id="playerSkipFwdBtn" title="Fast Forward 10 seconds (Right Arrow)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/>
+              </svg>
+            </button>
+
+            <!-- Volume Control -->
+            <div class="volume-control-wrapper">
+              <button class="player-btn" id="playerVolumeBtn" title="Mute/Unmute (M)">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                </svg>
+              </button>
+              <input type="range" class="volume-slider-range" id="playerVolumeSlider" min="0" max="1" step="0.05" value="1">
+            </div>
+
+            <!-- Time Display -->
+            <div class="time-display" id="playerTimeDisplay">00:00 / 00:00</div>
+          </div>
+
+          <!-- Right Controls -->
+          <div class="controls-group-right">
+            <button class="player-btn" id="playerNextEpBtn" title="Next Episode" style="display: none;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+              </svg>
+            </button>
+
+            <!-- Audio & Subtitles Menu -->
+            <div class="player-dropdown-wrap">
+              <button class="player-btn" id="playerAudioSubBtn" title="Audio & Subtitles">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 4H5c-1.11 0-2 .9-2 2v12c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-8 7H9.5v-.5h-2v3h2V13H11v1c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1zm7 0h-1.5v-.5h-2v3h2V13H18v1c0 .55-.45 1-1 1h-3c-.55 0-1-.45-1-1v-4c0-.55.45-1 1-1h3c.55 0 1 .45 1 1v1z"/>
+                </svg>
+              </button>
+              <div class="player-popover-menu" id="playerAudioSubMenu">
+                <div class="popover-header">Audio</div>
+                <div class="popover-option audio-option active">English [Original] 5.1</div>
+                <div class="popover-option audio-option">Spanish 5.1</div>
+                <div class="popover-option audio-option">French 5.1</div>
+                <div class="popover-header" style="margin-top: 6px;">Subtitles</div>
+                <div class="popover-option sub-option">Off</div>
+                <div class="popover-option sub-option active">English [CC]</div>
+                <div class="popover-option sub-option">Spanish</div>
+                <div class="popover-option sub-option">French</div>
+              </div>
+            </div>
+
+            <!-- Picture in Picture -->
+            <button class="player-btn" id="playerPipBtn" title="Picture in Picture">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 1.98 2 1.98h18c1.1 0 2-.88 2-1.98V5c0-1.1-.9-2-2-2zm0 16.01H3V4.98h18v14.03z"/>
+              </svg>
+            </button>
+
+            <!-- Playback Speed -->
+            <div class="player-dropdown-wrap">
+              <button class="speed-select-btn" id="playerSpeedBtn">1x</button>
+              <div class="player-popover-menu" id="playerSpeedMenu" style="min-width: 100px;">
+                <div class="popover-option speed-option" data-speed="0.75">0.75x</div>
+                <div class="popover-option speed-option active" data-speed="1">1.0x (Normal)</div>
+                <div class="popover-option speed-option" data-speed="1.25">1.25x</div>
+                <div class="popover-option speed-option" data-speed="1.5">1.5x</div>
+                <div class="popover-option speed-option" data-speed="2">2.0x</div>
+              </div>
+            </div>
+
+            <!-- Fullscreen -->
+            <button class="player-btn" id="playerFullscreenBtn" title="Fullscreen (F)">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Keyboard Shortcuts Helper Modal
+       ========================================================================== -->
+  <div class="modal-backdrop" id="shortcutsModalBackdrop">
+    <div class="shortcuts-dialog modal-dialog">
+      <button class="modal-close-btn" id="shortcutsCloseBtn" title="Close">✕</button>
+      <h3 style="font-size: 1.3rem; margin-bottom: 6px;">Keyboard Shortcuts</h3>
+      <p style="font-size: 0.85rem; color: var(--netflix-gray);">Use these quick keys to navigate playback effortlessly:</p>
+      <div class="shortcuts-grid">
+        <div class="shortcut-row">
+          <span>Play / Pause</span>
+          <span class="key-badge">Space</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Fullscreen</span>
+          <span class="key-badge">F</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Mute / Unmute</span>
+          <span class="key-badge">M</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Seek -10s</span>
+          <span class="key-badge">←</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Seek +10s</span>
+          <span class="key-badge">→</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Volume Up/Down</span>
+          <span class="key-badge">↑ / ↓</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Close Overlay</span>
+          <span class="key-badge">Esc</span>
+        </div>
+        <div class="shortcut-row">
+          <span>Help Menu</span>
+          <span class="key-badge">?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="netflix-footer">
+    <div class="footer-social-links">
+      <a href="#" title="Facebook"><span>f</span></a>
+      <a href="#" title="Instagram"><span>📷</span></a>
+      <a href="#" title="Twitter"><span>🐦</span></a>
+      <a href="#" title="YouTube"><span>▶</span></a>
+    </div>
+
+    <div class="footer-links-grid">
+      <a href="#" class="footer-link">Audio Description</a>
+      <a href="#" class="footer-link" id="footerHelpBtn">Help Center & Shortcuts (?)</a>
+      <a href="#" class="footer-link">Gift Cards</a>
+      <a href="#" class="footer-link">Media Center</a>
+      <a href="#" class="footer-link">Investor Relations</a>
+      <a href="#" class="footer-link">Jobs</a>
+      <a href="#" class="footer-link">Terms of Use</a>
+      <a href="#" class="footer-link">Privacy</a>
+      <a href="#" class="footer-link">Legal Notices</a>
+      <a href="#" class="footer-link">Cookie Preferences</a>
+      <a href="#" class="footer-link">Corporate Information</a>
+      <a href="#" class="footer-link">Contact Us</a>
+    </div>
+
+    <button class="service-code-btn">Service Code</button>
+    <div class="footer-copyright">
+      © 1997-2026 Netflix, Inc. · Netflix Clone Demo Application
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

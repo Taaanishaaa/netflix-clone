@@ -1,0 +1,13 @@
+# Dependencies and system files
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment & IDE
+.vscode/
+.idea/
+*.swp
